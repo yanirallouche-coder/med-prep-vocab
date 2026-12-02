@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="he"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Med-Prep Vocabulary</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Med-Prep">
+<meta name="theme-color" content="#0B6E6A">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=Heebo:wght@400;500;700&display=swap">
+<style>
+/* Layout: single column study app, max 560px, deck list -> card -> answer bar pinned at bottom */
+:root{
+  --bg:#EEF2F1; --surface:#FFFFFF; --ink:#13232B; --muted:#5C6E73; --line:#D5DEDD;
+  --accent:#0B6E6A; --accent-ink:#FFFFFF; --accent-soft:#D6ECE9;
+  --again:#C2412D; --hard:#B7791F; --good:#0B6E6A; --easy:#2D5FA8;
+  --new:#2D5FA8; --learn:#C2412D; --due:#0B6E6A;
+  --f-display:"Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --f-body:"Inter", "Heebo", system-ui, sans-serif;
+  --f-he:"Heebo", "Arial Hebrew", "David", system-ui, sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1719; --surface:#172427; --ink:#E4EEEC; --muted:#93A6A8; --line:#2A3B3E;
+  --accent:#3FB5AC; --accent-ink:#06201E; --accent-soft:#163A39;
+  --again:#E8735F; --hard:#E0A54A; --good:#3FB5AC; --easy:#7FA6EA;
+  --new:#7FA6EA; --learn:#E8735F; --due:#3FB5AC; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0E1719; --surface:#172427; --ink:#E4EEEC; --muted:#93A6A8; --line:#2A3B3E;
+  --accent:#3FB5AC; --accent-ink:#06201E; --accent-soft:#163A39;
+  --again:#E8735F; --hard:#E0A54A; --good:#3FB5AC; --easy:#7FA6EA;
+  --new:#7FA6EA; --learn:#E8735F; --due:#3FB5AC; color-scheme:dark }
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-he);font-size:16px;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding-block:16px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+.en{font-family:var(--f-body)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;flex-direction:column}
+.brand h1{font-family:var(--f-display);font-weight:700;font-size:1.5rem;letter-spacing:-.01em;margin:0;line-height:1.1;direction:ltr;text-align:right}
+.brand small{color:var(--muted);font-size:.85rem}
+.iconbtn{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.9rem}
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.summary b{display:block;font-family:var(--f-display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.summary span{font-size:.8rem;color:var(--muted)}
+.c-new{color:var(--new)}.c-learn{color:var(--learn)}.c-due{color:var(--due)}
+.primary{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 18px;font-weight:700;font-size:1.05rem;width:100%}
+.primary:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;background:none;border-radius:8px;padding:6px 10px;font-size:.88rem;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.label{font-size:.78rem;color:var(--muted);letter-spacing:.04em}
+.decks{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.decks li{border-top:1px solid var(--line)}
+.decks li:first-child{border-top:0}
+.deck{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;width:100%;text-align:right;background:none;border:0;padding:12px 14px}
+.deck:hover{background:var(--accent-soft)}
+.deck[aria-current="true"]{background:var(--accent-soft)}
+.deck .nm{font-family:var(--f-body);direction:ltr;text-align:left;font-size:.95rem;min-width:0;overflow-wrap:anywhere}
+.deck .nm i{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.counts{display:flex;gap:10px;font-variant-numeric:tabular-nums;font-size:.85rem;direction:ltr;font-family:var(--f-body)}
+.counts span{min-width:2ch;text-align:center}
+.bar{height:4px;background:var(--line);border-radius:2px;overflow:hidden;grid-column:1/-1}
+.bar i{display:block;height:100%;background:var(--accent)}
+/* study */
+.studyhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px 20px;min-height:46vh;display:flex;flex-direction:column;gap:18px}
+.q{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.word{font-family:var(--f-display);font-weight:700;font-size:clamp(2rem,9vw,2.8rem);letter-spacing:-.015em;line-height:1.1;direction:ltr;overflow-wrap:anywhere}
+.word.he{font-family:var(--f-he);direction:rtl;letter-spacing:0}
+.tag{font-size:.75rem;color:var(--muted);font-family:var(--f-body);direction:ltr}
+.play{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:.9rem}
+.play svg{width:16px;height:16px;fill:currentColor}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:0;width:100%}
+.a{display:flex;flex-direction:column;gap:14px}
+.tr{font-size:1.45rem;font-weight:700;text-align:center;direction:rtl}
+.tr.enw{font-family:var(--f-display);direction:ltr}
+.ex{direction:ltr;text-align:left;font-family:var(--f-body);font-size:1rem;color:var(--ink);display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.ex li{padding-left:12px;border-left:3px solid var(--accent-soft)}
+.ex b{color:var(--accent)}
+.answerbar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-top:10px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.answerbar .in{max-width:560px;margin:0 auto}
+.grades{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.grades button{border:0;border-radius:12px;padding:10px 4px;color:#fff;font-weight:700;display:flex;flex-direction:column;align-items:center;line-height:1.2;font-family:var(--f-he)}
+.grades button small{font-weight:500;font-size:.75rem;opacity:.9;font-family:var(--f-body)}
+.g1{background:var(--again)}.g2{background:var(--hard)}.g3{background:var(--good)}.g4{background:var(--easy)}
+:root[data-theme="dark"] .grades button{color:#0B1416}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .grades button{color:#0B1416}}
+.done{text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center;padding:40px 16px}
+.done h2{font-family:var(--f-display);margin:0}
+.search{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit;direction:ltr}
+.blist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.blist li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}
+.blist .w{font-family:var(--f-body);font-weight:600;direction:ltr}
+.blist .h{color:var(--muted);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.st{font-size:.72rem;border-radius:999px;padding:2px 8px;font-family:var(--f-body);white-space:nowrap}
+.st.n{background:var(--line);color:var(--muted)}.st.l{color:var(--learn);border:1px solid var(--learn)}.st.r{background:var(--accent-soft);color:var(--ink)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h3{margin:0;font-size:1rem}
+.panel p{margin:0;color:var(--muted);font-size:.9rem}
+textarea{width:100%;box-sizing:border-box;min-height:90px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:12px/1.4 ui-monospace,monospace;direction:ltr;padding:8px}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.danger{color:var(--again);border-color:var(--again)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(110px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:10px;font-size:.9rem}
+.note{font-size:.8rem;color:var(--muted);text-align:center}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{transform:translateY(6px);opacity:.6}}}
+</style>
+
+</head><body>
+<div id="app" dir="rtl" lang="he"></div>
+
+<script>
+(function(){
+const DAY=864e5, STEPS=[1,10] /*minutes*/, RELEARN=[10];
+const $=s=>document.querySelector(s);
+let CARDS=[], BYID={}, DECKS=[], audioCache={}, audioLoading={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let P=store.get('mpv.progress',{}); // id -> {s:'l'|'r', step, ivl, ease, due, reps, lapses}
+let S=Object.assign({deck:'all',dir:'en',newPerDay:20,auto:true},store.get('mpv.settings',{}));
+let L=store.get('mpv.log',{}); // dayKey -> {n:newSeen, r:reviews}
+const saveLocal=()=>{store.set('mpv.progress',P);store.set('mpv.settings',S);store.set('mpv.log',L)};
+const save=()=>{saveLocal();queueSync()};
+// --- account sync: progress is kept in the viewer's private db space, so it survives closing the app ---
+let cloud=null, sync='local', syncTimer=null, writing=null, dirty=false;
+function mergeP(a,b){const o={...a};for(const k in b){const x=o[k],y=b[k];if(!x||y.reps>x.reps||(y.reps===x.reps&&(y.due||0)>(x.due||0)))o[k]=y}return o}
+function mergeL(a,b){const o={...a};for(const k in b){const x=o[k]||{n:0,r:0},y=b[k];o[k]={n:Math.max(x.n,y.n||0),r:Math.max(x.r,y.r||0)}}return o}
+function queueSync(){if(!cloud)return;dirty=true;clearTimeout(syncTimer);syncTimer=setTimeout(flush,1500)}
+function flush(){if(!cloud||!dirty)return Promise.resolve();if(writing)return writing.then(flush);
+  dirty=false;clearTimeout(syncTimer);
+  writing=cloud.set({p:P,l:L,s:{newPerDay:S.newPerDay,dir:S.dir,auto:S.auto,deck:S.deck},t:Date.now()})
+    .then(()=>{setSync('cloud')},e=>{dirty=true;const bad=e&&e.code==='invalid_argument';setSync(bad?'local':'error');if(!bad){clearTimeout(syncTimer);syncTimer=setTimeout(flush,15000)}})
+    .finally(()=>{writing=null});return writing}
+function setSync(v){if(sync!==v){sync=v;if(view==='home'||view==='more')render()}}
+async function initCloud(){
+  try{
+    const c=window.claude;if(!c||!c.use)return;
+    const [db,user]=await Promise.all([c.use('db'),c.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    const ref=db.collection('data/users/'+id).doc('progress');
+    const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r({code:'timeout'}),10000))]);
+    const d=snap&&snap.exists?snap.data():null;
+    cloud=ref;
+    if(d){P=mergeP(P,d.p||{});L=mergeL(L,d.l||{});if(d.s&&!store.get('mpv.settings',null))Object.assign(S,d.s);saveLocal()}
+    sync='cloud';dirty=true;flush();
+    if(view==='study'&&!shown){cur=nextCard()}
+    render();
+  }catch(e){setSync('local')}
+}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+window.addEventListener('pagehide',()=>flush());
+window.addEventListener('online',()=>{if(dirty)flush()});
+const dayKey=(t=Date.now())=>{const d=new Date(t-4*36e5);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const endOfDay=()=>{const d=new Date(Date.now()-4*36e5);d.setHours(28,0,0,0);return d.getTime()};
+const today=()=>L[dayKey()]||(L[dayKey()]={n:0,r:0});
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const rich=s=>esc(s).replace(/&lt;(\/?)b&gt;/g,'<$1b>');
+function parseBack(b){const parts=b.split(/<br\s*\/?>\s*(?:<br\s*\/?>\s*)+/i).map(x=>x.replace(/<br\s*\/?>/gi,' ').trim()).filter(Boolean);return{he:parts[0]||'',ex:parts.slice(1)}}
+const inDeck=c=>S.deck==='all'||c.d===S.deck;
+
+function counts(filter){
+  const now=Date.now(),eod=endOfDay();let n=0,l=0,r=0,seen=0,tot=0;
+  for(const c of CARDS){if(!filter(c))continue;tot++;const p=P[c.id];
+    if(!p){n++;continue} seen++;
+    if(p.s==='l'&&p.due<=now+20*6e4)l++; else if(p.s==='r'&&p.due<=eod)r++;}
+  return{n,l,r,seen,tot};
+}
+function newLeft(){return Math.max(0,S.newPerDay-today().n)}
+
+function nextCard(){
+  const now=Date.now(),eod=endOfDay();let learn=null,rev=[],nw=null;
+  for(const c of CARDS){if(!inDeck(c))continue;const p=P[c.id];
+    if(!p){if(!nw)nw=c;continue}
+    if(p.s==='l'&&p.due<=now){if(!learn||p.due<P[learn.id].due)learn=c}
+    else if(p.s==='r'&&p.due<=eod)rev.push(c);}
+  if(learn)return learn;
+  if(rev.length&&(!nw||!newLeft()||today().r%4!==3))return rev[Math.floor(Math.random()*rev.length)];
+  if(nw&&newLeft())return nw;
+  if(rev.length)return rev[0];
+  // learn-ahead within 20 minutes
+  let soon=null;for(const c of CARDS){if(!inDeck(c))continue;const p=P[c.id];if(p&&p.s==='l'&&p.due<=now+20*6e4&&(!soon||p.due<P[soon.id].due))soon=c}
+  return soon;
+}
+
+function schedule(p,g){ // returns new state; g 1..4
+  const now=Date.now();p=p?{...p}:{s:'n',step:0,ivl:0,ease:2.5,reps:0,lapses:0};
+  p.reps++;
+  if(p.s==='n'||p.s==='l'){
+    const steps=p.lapses&&p.s==='l'?RELEARN:STEPS; if(p.s==='n')p.step=0;
+    if(g===1){p.s='l';p.step=0;p.due=now+steps[0]*6e4}
+    else if(g===2){p.s='l';p.due=now+(p.step===0&&steps.length>1?(steps[0]+steps[1])/2:steps[p.step])*6e4}
+    else if(g===3&&p.step+1<steps.length){p.s='l';p.step++;p.due=now+steps[p.step]*6e4}
+    else if(g===3){p.s='r';p.ivl=p.lapses?Math.max(1,p.ivl):1;p.due=now+p.ivl*DAY}
+    else{p.s='r';p.ivl=Math.max(4,p.lapses?p.ivl+1:0);p.due=now+p.ivl*DAY}
+  }else{
+    if(g===1){p.lapses++;p.ease=Math.max(1.3,p.ease-.2);p.ivl=Math.max(1,Math.round(p.ivl*.5));p.s='l';p.step=0;p.due=now+RELEARN[0]*6e4}
+    else{const late=Math.max(0,(now-p.due)/DAY);
+      if(g===2){p.ease=Math.max(1.3,p.ease-.15);p.ivl=Math.max(p.ivl+1,Math.round(p.ivl*1.2))}
+      else if(g===3){p.ivl=Math.max(p.ivl+1,Math.round((p.ivl+late/2)*p.ease))}
+      else{p.ease+=.15;p.ivl=Math.max(p.ivl+2,Math.round((p.ivl+late)*p.ease*1.3))}
+      p.ivl=Math.min(p.ivl,3650);p.due=now+p.ivl*DAY}
+  }
+  p.ease=Math.round(p.ease*100)/100;return p;
+}
+function fmt(p){const ms=p.due-Date.now();if(ms<36e5)return Math.max(1,Math.round(ms/6e4))+' דק׳';if(ms<DAY)return Math.round(ms/36e5)+' שע׳';const d=Math.round(ms/DAY);if(d<31)return d+' ימים';if(d<365)return (d/30).toFixed(d<300?1:0).replace('.0','')+' חו׳';return (d/365).toFixed(1).replace('.0','')+' שנ׳'}
+
+// audio
+function loadAudio(deck){const k=deck.slice(0,2);if(audioCache[k])return Promise.resolve(audioCache[k]);
+  if(!audioLoading[k])audioLoading[k]=fetch('audio/'+k+'.json').then(r=>r.json()).then(j=>audioCache[k]=j).catch(()=>{delete audioLoading[k];return{}});return audioLoading[k]}
+let player=null;
+function play(c){if(!c.a)return;loadAudio(c.d).then(m=>{const b=m[c.id];if(!b)return;try{if(player)player.pause();player=new Audio('data:audio/mpeg;base64,'+b);player.play().catch(()=>{})}catch(e){}})}
+
+let view='home',cur=null,shown=false,bq='',flash='';
+function render(){
+  const app=$('#app');
+  if(view==='home')app.innerHTML=homeHTML();
+  else if(view==='study')app.innerHTML=studyHTML();
+  else if(view==='browse')app.innerHTML=browseHTML();
+  else if(view==='more')app.innerHTML=moreHTML();
+  if(flash){const t=document.createElement('div');t.className='toast';t.textContent=flash;app.appendChild(t);flash='';setTimeout(()=>t.remove(),1800)}
+}
+const head=(sub)=>`<header class="top"><div class="brand"><h1>Med-Prep Vocabulary</h1><small>${sub}</small></div>`;
+function homeHTML(){
+  const all=counts(()=>true),cur=counts(inDeck),nl=newLeft();
+  const deckName=S.deck==='all'?'כל החפיסות':S.deck;
+  const nShow=Math.min(cur.n,nl);
+  const rows=[{id:'all',name:'כל החפיסות',f:()=>true},...DECKS.map(d=>({id:d,name:d,f:c=>c.d===d}))].map(d=>{
+    const k=counts(d.f),pct=Math.round(k.seen/k.tot*100);
+    const nm=d.id==='all'?`<span style="font-family:var(--f-he);direction:rtl">${d.name}</span>`:`<i>${d.name.slice(0,2)}</i>${esc(d.name.slice(4))}`;
+    return `<li><button class="deck" data-deck="${esc(d.id)}" aria-current="${S.deck===d.id}"><span class="counts"><span class="c-new">${k.n}</span><span class="c-learn">${k.l}</span><span class="c-due">${k.r}</span></span><span class="nm">${nm}</span><span class="bar" title="${pct}% נלמדו"><i style="width:${pct}%"></i></span></button></li>`}).join('');
+  const t=today();
+  return `<div class="wrap">${head(`${all.seen} מתוך ${all.tot} מילים נלמדו · היום: ${t.r} חזרות`)}<button class="iconbtn" data-go="more">הגדרות</button></header>
+  <section class="summary" aria-label="${esc(deckName)}"><div><b class="c-new">${nShow}</b><span>חדשות להיום</span></div><div><b class="c-learn">${cur.l}</b><span>בלמידה</span></div><div><b class="c-due">${cur.r}</b><span>לחזרה</span></div></section>
+  <button class="primary" data-go="study" ${nShow+cur.l+cur.r?'':'disabled'}>התחל ללמוד · <span class="en" dir="ltr">${esc(deckName)}</span></button>
+  <div class="row" style="justify-content:space-between"><div class="seg" role="group" aria-label="כיוון"><button data-dir="en" aria-pressed="${S.dir==='en'}">אנגלית ← עברית</button><button data-dir="he" aria-pressed="${S.dir==='he'}">עברית ← אנגלית</button></div><button class="ghost" data-go="browse">חיפוש מילים</button></div>
+  <div class="row" style="justify-content:space-between"><span class="label">חפיסות · לחץ לבחירה</span><span class="label en" dir="ltr"><span class="c-new">new</span> · <span class="c-learn">learn</span> · <span class="c-due">due</span></span></div>
+  <ul class="decks">${rows}</ul>
+  <p class="note">${sync==='cloud'?'✓ ההתקדמות נשמרת בחשבון שלך ותישמר גם אחרי סגירת האפליקציה.':sync==='error'?'אין חיבור כרגע. ההתקדמות שמורה במכשיר ותישלח לחשבון כשהחיבור יחזור.':!window.claude?'✓ ההתקדמות נשמרת בטלפון הזה. מומלץ לשמור קובץ גיבוי מדי פעם (הגדרות).':'⚠ ההתקדמות נשמרת רק בדפדפן הזה ועלולה להימחק כשסוגרים. כדי שתישמר: פתח את הקישור ב-Safari כשאתה מחובר לחשבון Claude, או שמור גיבוי בהגדרות.'}</p></div>`;
+}
+function studyHTML(){
+  if(!cur){const k=counts(inDeck);return `<div class="wrap">${head(S.deck==='all'?'כל החפיסות':S.deck)}<button class="iconbtn" data-go="home">חזרה</button></header><div class="card done"><h2>סיימת להיום 🎉</h2><p>${k.l?`יש ${k.l} כרטיסים בלמידה שיחזרו בעוד כמה דקות.`:'אין עוד כרטיסים לחזרה בחפיסה הזו כרגע.'}</p><button class="primary" data-go="home" style="width:auto">לרשימת החפיסות</button></div></div>`}
+  const c=cur,bk=parseBack(c.b),k=counts(inDeck),p=P[c.id];
+  const st=!p?'<span class="st n">חדשה</span>':p.s==='l'?'<span class="st l">בלמידה</span>':'<span class="st r">חזרה</span>';
+  const playBtn=c.a?`<button class="play" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span>השמע</span></button>`:'';
+  const enWord=`<div class="word">${esc(c.f.trim())}</div>`;
+  const heWord=`<div class="word he">${esc(bk.he)}</div>`;
+  const q=S.dir==='en'?`${enWord}${playBtn}`:heWord;
+  const ans=S.dir==='en'?`<div class="tr" lang="he">${esc(bk.he)}</div>`:`<div class="q"><div class="tr enw">${esc(c.f.trim())}</div>${playBtn}</div>`;
+  const ex=bk.ex.length?`<ul class="ex" lang="en">${bk.ex.map(e=>`<li>${rich(e)}</li>`).join('')}</ul>`:'';
+  const bar=shown?`<div class="grades">${[1,2,3,4].map(g=>`<button class="g${g}" data-g="${g}"><span>${['שוב','קשה','טוב','קל'][g-1]}</span><small>${fmt(schedule(p,g))}</small></button>`).join('')}</div>`:`<button class="primary" data-show>הצג תשובה</button>`;
+  return `<div class="wrap"><div class="studyhead"><button class="iconbtn" data-go="home">→ חפיסות</button><span class="counts"><span class="c-new">${Math.min(k.n,newLeft())}</span><span class="c-learn">${k.l}</span><span class="c-due">${k.r}</span></span></div>
+  <article class="card"><div class="q">${st}${q}<span class="tag">${esc(c.d)}</span></div>${shown?`<hr class="sep"><div class="a">${ans}${ex}</div>`:''}</article></div>
+  <div class="answerbar"><div class="in">${bar}</div></div>`;
+}
+function browseHTML(){
+  const qq=bq.trim().toLowerCase();
+  const list=CARDS.filter(c=>inDeck(c)&&(!qq||c.f.toLowerCase().includes(qq)||c.b.includes(bq.trim()))).slice(0,200);
+  const items=list.map(c=>{const p=P[c.id];const st=!p?'<span class="st n">חדשה</span>':p.s==='l'?'<span class="st l">בלמידה</span>':`<span class="st r">${fmt(p)}</span>`;
+    return `<li><button class="play" data-playid="${c.id}" aria-label="השמע" ${c.a?'':'disabled'}><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3z"/></svg></button><div style="min-width:0"><div class="w">${esc(c.f)}</div><div class="h">${esc(parseBack(c.b).he)}</div></div>${st}</li>`}).join('');
+  return `<div class="wrap">${head(S.deck==='all'?'כל החפיסות':S.deck)}<button class="iconbtn" data-go="home">חזרה</button></header>
+  <input class="search" id="q" type="search" placeholder="Search English or עברית" value="${esc(bq)}" autocomplete="off">
+  <ul class="blist">${items||'<li>לא נמצאו מילים</li>'}</ul></div>`;
+}
+function moreHTML(){
+  return `<div class="wrap">${head('הגדרות')}<button class="iconbtn" data-go="home">חזרה</button></header>
+  <div class="panel"><h3>מילים חדשות ביום</h3><div class="seg" role="group">${[10,20,30,50,100].map(n=>`<button data-npd="${n}" aria-pressed="${S.newPerDay===n}">${n}</button>`).join('')}</div></div>
+  <div class="panel"><h3>השמעה אוטומטית</h3><p>להשמיע את ההגייה כשהמילה באנגלית מופיעה.</p><div class="seg" role="group"><button data-auto="1" aria-pressed="${S.auto}">פועל</button><button data-auto="0" aria-pressed="${!S.auto}">כבוי</button></div></div>
+  <div class="panel"><h3>שמירה לקובץ בטלפון</h3><p>שומר את כל ההתקדמות כקובץ בתיקיית ההורדות. אם ההתקדמות נמחקת, לוחצים "טען מקובץ" ובוחרים את הקובץ.</p><div class="row"><button class="primary" style="width:auto" data-savefile>שמור התקדמות לקובץ</button><button class="ghost" data-loadfile>טען מקובץ</button></div><input type="file" id="file" hidden>${DL||!window.claude?'':'<p style="color:var(--hard)">באייפון, בתוך האפליקציה של Claude או בדפדפן של וואטסאפ, אין אפשרות לשמור קובץ. כדי לשמור קובץ: לחץ על כפתור השיתוף ⤴ למעלה, העתק את הקישור ופתח אותו ב-Safari. בינתיים, קוד הגיבוי למטה עובד בכל מקום.</p>'}</div>
+  <div class="panel"><h3>גיבוי והעברה למכשיר אחר</h3><p>העתק את הקוד, ובמכשיר השני הדבק אותו כאן ולחץ "שחזר".</p><textarea id="bk" aria-label="קוד גיבוי">${esc(JSON.stringify({p:P,l:L}))}</textarea><div class="row"><button class="ghost" data-copy>העתק</button><button class="ghost" data-restore>שחזר מהקוד</button></div></div>
+  <div class="panel"><h3>איפוס</h3><p>מוחק את כל ההתקדמות בדפדפן הזה.</p><div class="row"><button class="ghost danger" data-reset>${resetArm?'לחץ שוב לאישור':'אפס התקדמות'}</button></div></div>
+  <p class="note">1,099 מילים · 20 חפיסות · אלגוריתם חזרה מרווחת בסגנון Anki<br>מקשים: רווח = הצג תשובה, 1–4 = דירוג, R = השמע</p></div>`;
+}
+let resetArm=false;
+function go(v){view=v;if(v==='study'){cur=nextCard();shown=false;render();autoPlay()}else render();window.scrollTo(0,0)}
+function autoPlay(){if(cur&&S.auto&&S.dir==='en')play(cur)}
+function reveal(){if(!cur||shown)return;shown=true;render();if(S.dir==='he'&&S.auto)play(cur)}
+function grade(g){if(!cur||!shown)return;const was=P[cur.id];if(!was)today().n++;today().r++;P[cur.id]=schedule(was,g);save();cur=nextCard();shown=false;render();autoPlay()}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.go){resetArm=false;go(d.go)}
+  else if(d.deck){S.deck=d.deck;save();render();if(d.deck!=='all')loadAudio(d.deck)}
+  else if(d.dir){S.dir=d.dir;save();render()}
+  else if('show' in d)reveal();
+  else if(d.g)grade(+d.g);
+  else if('play' in d)play(cur);
+  else if(d.playid)play(BYID[d.playid]);
+  else if(d.npd){S.newPerDay=+d.npd;save();render()}
+  else if(d.auto){S.auto=d.auto==='1';save();render()}
+  else if('copy' in d){const t=$('#bk');const ok=()=>{flash='הקוד הועתק';render()};try{navigator.clipboard.writeText(t.value).then(ok,()=>{t.select()})}catch(x){t.select()}}
+  else if('restore' in d){try{const j=JSON.parse($('#bk').value);if(!j.p)throw 0;P=j.p;L=j.l||{};save();flash='ההתקדמות שוחזרה';go('home')}catch(x){flash='הקוד לא תקין. ודא שהעתקת את כולו.';render()}}
+  else if('savefile' in d){saveFile()}
+  else if('loadfile' in d){$('#file').click()}
+  else if('reset' in d){if(!resetArm){resetArm=true;render()}else{P={};L={};save();resetArm=false;flash='ההתקדמות אופסה';go('home')}}
+});
+let DL=null,DLp=Promise.resolve(null);try{if(window.claude&&window.claude.use)DLp=window.claude.use('downloads').then(x=>{DL=x;if(view==='more')render();return x},()=>null)}catch(e){}
+function saveFile(){
+  const d=new Date(),name='med-prep-progress-'+d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')+'.json';
+  const body=JSON.stringify({app:'med-prep-vocab',v:1,saved:Date.now(),p:P,l:L});
+  const go2=dl=>{if(!dl){saveNative(name,body);return}
+  dl.save({filename:name,data:new Blob([body],{type:'application/json'})}).then(()=>{flash='הקובץ נשמר: '+name;render()},e=>{
+    const c=e&&e.code;flash=c==='declined'?'השמירה בוטלה':c==='host_unavailable'?'האפליקציה הזו לא יכולה לשמור קבצים. פתח את הקישור בדפדפן (Chrome / Safari) או השתמש בקוד הגיבוי.':c==='rate_limited'?'נסה שוב בעוד רגע':'השמירה לא הצליחה. השתמש בקוד הגיבוי למטה.';render()})};
+  if(DL||!window.claude)go2(DL);else DLp.then(go2)
+}
+function saveNative(name,body){
+  const file=new File([body],name,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file],title:name}).then(()=>{flash='נשמר';render()},e=>{if(e&&e.name!=='AbortError'){dlLink(file,name)}});return}
+  dlLink(file,name)}
+function dlLink(file,name){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);flash='הקובץ נשמר בהורדות';render()}
+const NOFILE='כאן אי אפשר לשמור קובץ. פתח את הקישור ב-Safari כדי לשמור קובץ, או לחץ "העתק" למטה והדבק את הקוד בפתקים.';
+document.addEventListener('change',e=>{if(e.target.id!=='file'||!e.target.files[0])return;const fr=new FileReader();
+  fr.onload=()=>{try{const j=JSON.parse(fr.result);if(!j.p)throw 0;P=mergeP(P,j.p);L=mergeL(L,j.l||{});save();flash='ההתקדמות נטענה מהקובץ ('+Object.keys(j.p).length+' מילים)';go('home')}catch(x){flash='הקובץ לא תקין. בחר קובץ שנשמר מהאפליקציה.';render()}};
+  fr.readAsText(e.target.files[0])});
+document.addEventListener('input',e=>{if(e.target.id==='q'){bq=e.target.value;const pos=e.target.selectionStart;render();const q=$('#q');q.focus();try{q.setSelectionRange(pos,pos)}catch(x){}}});
+document.addEventListener('keydown',e=>{if(view!=='study'||e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();shown?grade(3):reveal()}
+  else if(/^[1-4]$/.test(e.key))grade(+e.key);else if(e.key==='r'||e.key==='R')cur&&play(cur)});
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+fetch('cards.json').then(r=>r.json()).then(j=>{CARDS=j;CARDS.forEach(c=>BYID[c.id]=c);DECKS=[...new Set(CARDS.map(c=>c.d))].sort();render();initCloud()})
+ .catch(()=>{$('#app').innerHTML='<div class="wrap"><p>לא הצלחתי לטעון את המילים. רענן את הדף.</p></div>'});
+$('#app').innerHTML='<div class="wrap"><p class="note">טוען מילים…</p></div>';
+})();
+</script>
+</body></html>
